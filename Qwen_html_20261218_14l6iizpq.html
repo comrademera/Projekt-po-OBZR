@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Юридическая ответственность по УК РФ и КоАП РФ | Учебный проект ОБЗиР</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #334155;
+    --accent: #38bdf8;
+    --accent-2: #f59e0b;
+    --danger: #ef4444;
+    --ok: #22c55e;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+    padding: 60px 20px;
+    text-align: center;
+    border-bottom: 3px solid var(--accent);
+  }
+  header h1 { font-size: 2.2em; margin-bottom: 15px; color: var(--accent); }
+  header p { font-size: 1.1em; color: var(--muted); max-width: 800px; margin: 0 auto; }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-top: 15px;
+  }
+  nav {
+    background: var(--surface);
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+  section { margin-bottom: 50px; }
+  h2 {
+    color: var(--accent);
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--surface-2);
+  }
+  h3 { color: var(--accent-2); margin: 20px 0 10px; }
+  p { margin-bottom: 12px; }
+  .card {
+    background: var(--surface);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--accent);
+  }
+  .card.danger { border-left-color: var(--danger); }
+  .card.ok { border-left-color: var(--ok); }
+  .card.warn { border-left-color: var(--accent-2); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+  }
+  th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--surface-2);
+  }
+  th {
+    background: var(--surface-2);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover { background: rgba(56, 189, 248, 0.05); }
+  .highlight {
+    background: rgba(245, 158, 11, 0.15);
+    padding: 15px 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-2);
+    margin: 15px 0;
+  }
+  .disclaimer {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--danger);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+  }
+  .sources {
+    background: var(--surface);
+    padding: 25px;
+    border-radius: 12px;
+    font-size: 0.95em;
+  }
+  .sources ol { padding-left: 20px; }
+  .sources li { margin-bottom: 10px; color: var(--muted); }
+  .sources a { color: var(--accent); word-break: break-all; }
+  footer {
+    background: var(--surface);
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--muted);
+    border-top: 2px solid var(--surface-2);
+  }
+  .tag {
+    display: inline-block;
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 0.85em;
+    margin-right: 5px;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.6em; }
+    nav ul { gap: 10px; font-size: 0.9em; }
+    th, td { padding: 10px; font-size: 0.9em; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚖️ Юридическая ответственность по УК РФ и КоАП РФ</h1>
+  <p>Учебный проект по основам безопасности и защиты Родины.<br>
+  Как различать экстремизм и терроризм, какие статьи применяются и что важно знать студенту.</p>
+  <span class="badge">🎯 Аудитория: студенты 1 курса СПО</span>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#about">О проекте</a></li>
+    <li><a href="#terms">Понятия</a></li>
+    <li><a href="#uk">УК РФ</a></li>
+    <li><a href="#koap">КоАП РФ</a></li>
+    <li><a href="#age">Возраст</a></li>
+    <li><a href="#tips">Что делать</a></li>
+    <li><a href="#sources">Источники</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="about">
+    <h2>📌 О проекте</h2>
+    <div class="card">
+      <h3>Проблема</h3>
+      <p>Многие студенты путают административную и уголовную ответственность, не знают возрастных порогов и ошибочно полагают, что «максимальная санкция статьи» — это обязательный срок. Это приводит к неверным решениям и рискам.</p>
+      <h3>Цель</h3>
+      <p>Создать понятный справочный материал, который поможет студентам 1 курса различать составы правонарушений, знать возраст ответственности и правильно реагировать на подозрительные предложения.</p>
+      <h3>Гипотеза</h3>
+      <p>Если студент знает типичные составы преступлений экстремистской и террористической направленности и различает УК РФ и КоАП РФ, то он реже попадает в ситуации правового риска и точнее оценивает последствия своих действий.</p>
+      <h3>Задачи</h3>
+      <ul style="padding-left: 20px; margin-top: 10px;">
+        <li>Сопоставить понятия «экстремизм» и «терроризм» по федеральным законам.</li>
+        <li>Разобрать 6 релевантных статей УК РФ и 2 статьи КоАП РФ.</li>
+        <li>Указать возраст наступления ответственности и особенности для несовершеннолетних.</li>
+        <li>Сформулировать безопасные рекомендации для студентов.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="terms">
+    <h2>🔍 Экстремизм и терроризм: в чём разница?</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Экстремизм</h3>
+        <p><strong>Закон:</strong> ФЗ от 25.07.2002 № 114-ФЗ «О противодействии экстремистской деятельности».</p>
+        <p><strong>Суть:</strong> идеология и практика, основанные на насилии, возбуждении розни, унижении достоинства, отрицании прав и свобод.</p>
+        <p><strong>Формы:</strong> публичные призывы, распространение экстремистских материалов, массовые беспорядки.</p>
+      </div>
+      <div class="card danger">
+        <h3>Терроризм</h3>
+        <p><strong>Закон:</strong> ФЗ от 06.03.2006 № 35-ФЗ «О противодействии терроризму».</p>
+        <p><strong>Суть:</strong> идеология насилия и практика воздействия на принятие решений органов власти через устрашение населения и иные формы противоправных насильственных действий.</p>
+        <p><strong>Формы:</strong> террористический акт, содействие, публичные призывы, прохождение обучения.</p>
+      </div>
+    </div>
+    <div class="highlight">
+      ⚠️ <strong>Важно:</strong> понятия пересекаются, но не тождественны. Внешность, религия, национальность или стиль одежды <strong>сами по себе не являются доказательством</strong> вовлечённости.
+    </div>
+  </section>
+
+  <section id="uk">
+    <h2>📘 Уголовный кодекс РФ: ключевые статьи</h2>
+    <p>Редакция норм проверена по официальному опубликованию. Санкция — это <strong>верхняя граница</strong>, а не обязательный срок: суд учитывает состав, обстоятельства, возраст и роль.</p>
+    <table>
+      <tr>
+        <th>Норма</th>
+        <th>Состав</th>
+        <th>Санкция (ориентир)</th>
+      </tr>
+      <tr>
+        <td><strong>ст. 205 ч. 1 УК РФ</strong></td>
+        <td>Террористический акт</td>
+        <td>Лишение свободы на 10–20 лет; квалифицированные составы — вплоть до пожизненного</td>
+      </tr>
+      <tr>
+        <td><strong>ст. 205.1 УК РФ</strong></td>
+        <td>Содействие террористической деятельности (в том числе вовлечение)</td>
+        <td>Зависит от части и деяния; длительные сроки лишения свободы</td>
+      </tr>
+      <tr>
+        <td><strong>ст. 205.2 ч. 1–2 УК РФ</strong></td>
+        <td>Публичные призывы, оправдание или пропаганда терроризма</td>
+        <td>Ч. 1 — до 5 лет; ч. 2 (квалифицированный) — 5–7 лет</td>
+      </tr>
+      <tr>
+        <td><strong>ст. 205.3 УК РФ</strong></td>
+        <td>Прохождение обучения в целях террористической деятельности</td>
+        <td>15–20 лет либо пожизненное; для несовершеннолетних — специальные пределы</td>
+      </tr>
+      <tr>
+        <td><strong>ст. 280 ч. 1–2 УК РФ</strong></td>
+        <td>Публичные призывы к экстремистской деятельности (в т.ч. через Интернет)</td>
+        <td>До 5 лет лишения свободы по квалифицированному составу</td>
+      </tr>
+      <tr>
+        <td><strong>ст. 187 УК РФ</strong></td>
+        <td>Неправомерный оборот средств платежей (в т.ч. передача карты/доступа — «дропперство»)</td>
+        <td>До 3 лет (отдельные части); квалифицированные — до 6 лет (ФЗ от 24.06.2025 № 176-ФЗ)</td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="koap">
+    <h2>📗 Кодекс об административных правонарушениях</h2>
+    <p>КоАП РФ применяется при менее тяжких деяниях, где нет признаков уголовного преступления. Основные меры — штраф, обязательные работы, административный арест.</p>
+    <table>
+      <tr>
+        <th>Норма</th>
+        <th>Состав</th>
+        <th>Санкция</th>
+      </tr>
+      <tr>
+        <td><strong>ст. 20.29 КоАП РФ</strong></td>
+        <td>Массовое распространение материалов из федерального списка экстремистских</td>
+        <td>Для граждан — штраф 1 000–3 000 ₽ или арест до 15 суток с конфискацией; для организаций — существенно выше</td>
+      </tr>
+      <tr>
+        <td><strong>ст. 20.3.1 КоАП РФ</strong></td>
+        <td>Возбуждение ненависти либо вражды, унижение достоинства (при отсутствии признаков УК)</td>
+        <td>Штраф, обязательные работы или административный арест — зависит от субъекта</td>
+      </tr>
+    </table>
+    <div class="highlight">
+      ⚠️ <strong>Нельзя путать:</strong> административный арест по КоАП — это отдельная мера, её нельзя называть «сроком по УК РФ».
+    </div>
+  </section>
+
+  <section id="age">
+    <h2>🎂 Возраст наступления ответственности</h2>
+    <div class="grid">
+      <div class="card ok">
+        <h3>Уголовная ответственность (ст. 20 УК РФ)</h3>
+        <p><strong>С 16 лет</strong> — общий возраст за большинство преступлений.</p>
+        <p><strong>С 14 лет</strong> — только за прямо перечисленные составы, в том числе: ст. 205, 205.2, 205.3, 205.4, 205.5 (терроризм).</p>
+      </div>
+      <div class="card warn">
+        <h3>Административная ответственность (ст. 2.3 КоАП РФ)</h3>
+        <p><strong>С 16 лет</strong> — по общему правилу.</p>
+      </div>
+      <div class="card">
+        <h3>Особенности для несовершеннолетних (ст. 88 УК РФ)</h3>
+        <p>Лишение свободы назначается, как правило, <strong>не свыше 10 лет</strong>.</p>
+        <p>Для совершивших преступление <strong>до 16 лет</strong> — отдельные ограничения, в предусмотренных законом случаях максимум — 6 лет.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <h2>🛡️ Что делать студенту: безопасные шаги</h2>
+    <div class="card danger">
+      <h3>🚩 Красные флаги</h3>
+      <ul style="padding-left: 20px;">
+        <li>Предложение «за деньги передать банковскую карту, код или доступ к счёту».</li>
+        <li>Призывы к насилию, оправдание терактов, распространение материалов из экстремистских списков.</li>
+        <li>«Секретная миссия», шантаж, угрозы, давление с требованием сохранить всё в тайне.</li>
+        <li>Обучающие материалы по изготовлению средств поражения, поджогу, обходу банковского контроля.</li>
+      </ul>
+    </div>
+    <div class="card ok">
+      <h3>✅ Безопасный алгоритм</h3>
+      <ol style="padding-left: 20px;">
+        <li><strong>Не соглашайтесь</strong> и не вступайте в конфронтацию.</li>
+        <li><strong>Не переводите</strong> деньги и не передавайте доступы.</li>
+        <li><strong>Сохраните</strong> только безопасные доказательства (скриншоты) без дальнейшего контакта.</li>
+        <li><strong>Сообщите</strong> доверенному взрослому: родителю, педагогу-психологу, куратору, администрации.</li>
+        <li>При непосредственной угрозе жизни и здоровью — <strong>звоните 112</strong>.</li>
+        <li>Не пытайтесь самостоятельно расследовать ситуацию.</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <h3>⚠️ Справочная оговорка</h3>
+    <p>Этот сайт — <strong>учебный материал</strong>, а не юридическая консультация. Право меняется: перед использованием норм необходимо сверять их с официальным опубликованием на <a href="https://pravo.gov.ru/" target="_blank" style="color: var(--accent);">pravo.gov.ru</a>. Санкция статьи — это верхняя граница для указанного состава; реальный срок зависит от обстоятельств, возраста, роли и иных правил назначения наказания.</p>
+  </div>
+
+  <section id="sources">
+    <h2>📚 Источники</h2>
+    <div class="sources">
+      <ol>
+        <li>Федеральный закон от 25.07.2002 № 114-ФЗ «О противодействии экстремистской деятельности», ст. 1 «Основные понятия». — URL: <a href="https://www.consultant.ru/document/cons_doc_LAW_37867/" target="_blank">consultant.ru</a> (дата обращения: 18.12.2026).</li>
+        <li>Федеральный закон от 06.03.2006 № 35-ФЗ «О противодействии терроризму», ст. 3 «Основные понятия». — URL: <a href="https://www.consultant.ru/document/cons_doc_LAW_58840/" target="_blank">consultant.ru</a> (дата обращения: 18.12.2026).</li>
+        <li>Уголовный кодекс РФ. Статьи 20, 88, 187, 205, 205.1, 205.2, 205.3, 280. — URL: <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/" target="_blank">consultant.ru</a> (дата обращения: 18.12.2026).</li>
+        <li>Кодекс РФ об административных правонарушениях. Статьи 2.3, 20.3.1, 20.29. — URL: <a href="https://www.consultant.ru/document/cons_doc_LAW_34661/" target="_blank">consultant.ru</a> (дата обращения: 18.12.2026).</li>
+        <li>Федеральный закон от 24.06.2025 № 176-ФЗ (в части изменений ст. 187 УК РФ). — Официальный портал правовой информации <a href="https://pravo.gov.ru/" target="_blank">pravo.gov.ru</a>.</li>
+        <li>Официальный портал правовой информации Российской Федерации. — URL: <a href="https://pravo.gov.ru/" target="_blank">pravo.gov.ru</a> (дата обращения: 18.12.2026).</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 • Учебный проект по ОБЗиР • «Юридическая ответственность по УК РФ и КоАП РФ»</p>
+  <p>Авторы: [ФИО участников команды] • Группа: [номер] • Дата: 18.12.2026</p>
+  <p style="margin-top: 10px; font-size: 0.85em;">Материал носит справочно-учебный характер и не является юридической консультацией.</p>
+</footer>
+
+</body>
+</html>
