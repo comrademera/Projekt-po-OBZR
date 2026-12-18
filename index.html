@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Юридическая ответственность: УК РФ и КоАП РФ | Учебный проект ОБЗиР</title>
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --surface: #131316;
+    --surface-2: #1c1c21;
+    --accent: #3b82f6;
+    --accent-2: #ef4444;
+    --accent-3: #f59e0b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-label {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5em, 6vw, 4.5em);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.25em;
+    color: var(--muted);
+    max-width: 700px;
+    margin-bottom: 50px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 12px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+  }
+  .stat-number {
+    font-size: 2.5em;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .stat-card:nth-child(2) .stat-number { color: var(--accent-2); }
+  .stat-card:nth-child(3) .stat-number { color: var(--accent-3); }
+  .stat-desc { color: var(--muted); font-size: 0.95em; }
+
+  /* ===== SECTIONS ===== */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+  }
+  h2 {
+    font-size: 2.2em;
+    font-weight: 700;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  h2::before {
+    content: '';
+    width: 4px;
+    height: 32px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .section-intro {
+    color: var(--muted);
+    font-size: 1.1em;
+    max-width: 800px;
+    margin-bottom: 40px;
+    margin-top: -20px;
+  }
+
+  /* ===== DEFINITIONS ===== */
+  .defs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+  }
+  .def-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 35px;
+    position: relative;
+  }
+  .def-card::before {
+    content: '«';
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 4em;
+    color: var(--border);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .def-tag {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+  .def-card h3 { font-size: 1.5em; margin-bottom: 15px; }
+  .def-card blockquote {
+    font-size: 1.1em;
+    color: var(--text);
+    font-style: italic;
+    border-left: 3px solid var(--accent);
+    padding-left: 20px;
+    margin-bottom: 20px;
+  }
+  .def-card ul { list-style: none; }
+  .def-card li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    color: var(--muted);
+  }
+  .def-card li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ===== TABLE ===== */
+  .table-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 40px 0;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    padding: 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--surface-2);
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.05em;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover { background: rgba(255, 255, 255, 0.02); }
+  .highlight-text { color: var(--accent-2); font-weight: 600; }
+
+  /* ===== ARTICLES ===== */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .article-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    transition: all 0.3s;
+  }
+  .article-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .article-card.uk { border-top: 3px solid var(--accent-2); }
+  .article-card.koap { border-top: 3px solid var(--accent-3); }
+  .article-code {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .article-card h4 { font-size: 1.2em; margin-bottom: 10px; }
+  .article-card p { color: var(--muted); font-size: 0.95em; margin-bottom: 15px; }
+  .sanction {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    color: var(--text);
+    border-left: 3px solid var(--accent);
+  }
+  .article-card.uk .sanction { border-left-color: var(--accent-2); }
+  .article-card.koap .sanction { border-left-color: var(--accent-3); }
+
+  /* ===== STEPS ===== */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    counter-reset: step;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    position: relative;
+    counter-increment: step;
+  }
+  .step-card::before {
+    content: counter(step, decimal-leading-zero);
+    font-size: 3em;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.05);
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    line-height: 1;
+  }
+  .step-card h4 { color: var(--accent); margin-bottom: 10px; font-size: 1.1em; }
+  .step-card p { color: var(--muted); font-size: 0.95em; }
+
+  /* ===== CONTACTS ===== */
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .contact-card:hover { border-color: var(--accent-2); background: var(--surface-2); }
+  .contact-number {
+    font-size: 2.5em;
+    font-weight: 800;
+    color: var(--accent-2);
+    margin: 15px 0 5px;
+  }
+  .contact-card h4 { font-size: 1.1em; margin-bottom: 5px; }
+  .contact-card p { color: var(--muted); font-size: 0.9em; }
+
+  /* ===== FOOTER & DISCLAIMER ===== */
+  .disclaimer {
+    background: rgba(245, 158, 11, 0.05);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 12px;
+    padding: 25px;
+    margin: 60px 0 40px;
+  }
+  .disclaimer h3 { color: var(--accent-3); margin-bottom: 10px; font-size: 1.1em; }
+  .disclaimer p { color: var(--muted); font-size: 0.95em; }
+  
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9em;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.2em; }
+    .defs-grid { grid-template-columns: 1fr; }
+    th, td { padding: 12px; font-size: 0.9em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Учебный проект ОБЗиР • Для студентов 1 курса СПО</div>
+  <h1>Юридическая ответственность:<br>УК РФ и КоАП РФ</h1>
+  <p>Это не абстрактные слова из новостей, а конкретные составы правонарушений с реальными последствиями. Ниже — разбор по статьям: что закон считает преступлением, какое наказание предусмотрено и как не оказаться вовлечённым.</p>
+  
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">14</div>
+      <div class="stat-desc">лет — с этого возраста наступает уголовная ответственность за терроризм (ст. 205, 205.2, 205.3 УК РФ)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">20</div>
+      <div class="stat-desc">лет лишения свободы — верхняя граница санкции по ч. 1 ст. 205 УК РФ (террористический акт)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">15</div>
+      <div class="stat-desc">суток — максимальный срок административного ареста по ст. 20.29 КоАП РФ</div>
+    </div>
+  </div>
+</div>
+
+<!-- DEFINITIONS -->
+<section id="definitions">
+  <h2>Сводка: определения</h2>
+  <p class="section-intro">Два понятия часто смешивают, но у каждого — свой закон, свои признаки и свои статьи. Понятия пересекаются, но не тождественны.</p>
+  
+  <div class="defs-grid">
+    <div class="def-card">
+      <span class="def-tag">ФЗ №35-ФЗ от 06.03.2006</span>
+      <h3>Терроризм</h3>
+      <blockquote>«Идеология насилия и практика воздействия на принятие решений органами власти, связанные с устрашением населения и иными противоправными насильственными действиями».</blockquote>
+      <ul>
+        <li>Устрашение людей — главный инструмент давления</li>
+        <li>Насилие или прямая угроза: взрывы, поджоги, захваты</li>
+        <li>Цель — повлиять на решения власти</li>
+        <li>Расчёт на публичность и резонанс</li>
+      </ul>
+    </div>
+    <div class="def-card">
+      <span class="def-tag">ФЗ №114-ФЗ от 25.07.2002</span>
+      <h3>Экстремизм</h3>
+      <blockquote>«Деятельность, направленная на насильственное изменение основ конституционного строя, возбуждение розни и иные деяния».</blockquote>
+      <ul>
+        <li>Возбуждение социальной, расовой или религиозной розни</li>
+        <li>Пропаганда исключительности группы</li>
+        <li>Публичные призывы к такой деятельности</li>
+        <li>Производство и распространение запрещённых материалов</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section id="comparison">
+  <h2>Что говорит закон: сравнение</h2>
+  <div class="table-wrapper">
+    <table>
+      <tr>
+        <th>Критерий</th>
+        <th>Терроризм</th>
+        <th>Экстремизм</th>
+      </tr>
+      <tr>
+        <td>Суть</td>
+        <td>Практика насильственных действий и устрашения</td>
+        <td>Идеология и деятельность, включая ненасильственные формы (символы, призывы)</td>
+      </tr>
+      <tr>
+        <td>Базовый закон</td>
+        <td>ФЗ №35 «О противодействии терроризму»</td>
+        <td>ФЗ №114 «О противодействии экстремистской деятельности»</td>
+      </tr>
+      <tr>
+        <td>Типовое наказание</td>
+        <td class="highlight-text">От длительных сроков до пожизненного лишения свободы</td>
+        <td>От административного штрафа (КоАП) до длительных сроков (УК)</td>
+      </tr>
+      <tr>
+        <td>Возраст ответственности</td>
+        <td class="highlight-text">По основным статьям — с 14 лет</td>
+        <td>Как правило — с 16 лет</td>
+      </tr>
+    </table>
+  </div>
+  <p style="color: var(--muted); text-align: center; font-size: 1.1em; margin-top: 20px;">
+    <strong>Вывод:</strong> любой терроризм экстремистен по природе, но не любой экстремизм террористичен. <span style="color: var(--text);">Терроризм — это экстремизм, взявший в руки оружие.</span>
+  </p>
+</section>
+
+<!-- ARTICLES -->
+<section id="articles">
+  <h2>Статьи и сроки</h2>
+  <p class="section-intro">Уголовный кодекс предусматривает за терроризм одни из самых строгих наказаний. Санкция статьи — это верхняя граница, а не обязательный срок: суд учитывает возраст, роль и обстоятельства.</p>
+  
+  <div class="articles-grid">
+    <div class="article-card uk">
+      <div class="article-code">УК РФ</div>
+      <h4>ст. 205 ч. 1</h4>
+      <p>Террористический акт: совершение взрыва, поджога или иных действий, устрашающих население.</p>
+      <div class="sanction">Лишение свободы на <strong>10–20 лет</strong>; квалифицированные составы — вплоть до пожизненного.</div>
+    </div>
+    <div class="article-card uk">
+      <div class="article-code">УК РФ</div>
+      <h4>ст. 205.2</h4>
+      <p>Публичные призывы к терроризму, публичное оправдание или пропаганда терроризма.</p>
+      <div class="sanction">Ч. 1 — до <strong>5 лет</strong>; ч. 2 (квалифицированный) — <strong>5–7 лет</strong>.</div>
+    </div>
+    <div class="article-card uk">
+      <div class="article-code">УК РФ</div>
+      <h4>ст. 205.3</h4>
+      <p>Прохождение обучения в целях осуществления террористической деятельности.</p>
+      <div class="sanction"><strong>15–20 лет</strong> либо пожизненное; для несовершеннолетних — специальные пределы.</div>
+    </div>
+    <div class="article-card uk">
+      <div class="article-code">УК РФ</div>
+      <h4>ст. 280 ч. 1–2</h4>
+      <p>Публичные призывы к осуществлению экстремистской деятельности (в т.ч. через Интернет).</p>
+      <div class="sanction">До <strong>5 лет</strong> лишения свободы по квалифицированному составу.</div>
+    </div>
+    <div class="article-card uk">
+      <div class="article-code">УК РФ</div>
+      <h4>ст. 187</h4>
+      <p>Неправомерный оборот средств платежей («дропперство» — передача карты/доступа).</p>
+      <div class="sanction">До <strong>3 лет</strong>; квалифицированные составы — до <strong>6 лет</strong> (ФЗ от 24.06.2025 № 176-ФЗ).</div>
+    </div>
+    <div class="article-card koap">
+      <div class="article-code">КоАП РФ</div>
+      <h4>ст. 20.29</h4>
+      <p>Массовое распространение материалов из федерального списка экстремистских.</p>
+      <div class="sanction">Для граждан — штраф <strong>1 000–3 000 ₽</strong> или административный арест до <strong>15 суток</strong> с конфискацией.</div>
+    </div>
+    <div class="article-card koap">
+      <div class="article-code">КоАП РФ</div>
+      <h4>ст. 20.3.1</h4>
+      <p>Возбуждение ненависти либо вражды, унижение достоинства (при отсутствии признаков УК).</p>
+      <div class="sanction">Штраф, обязательные работы или административный арест — зависит от субъекта.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUITMENT STEPS -->
+<section id="steps">
+  <h2>Как происходит вовлечение</h2>
+  <p class="section-intro">Вербовка давно ушла в интернет. Сценарий почти всегда одинаковый и занимает пять шагов. Распознав их, можно остановиться.</p>
+  
+  <div class="steps">
+    <div class="step-card">
+      <h4>01. Приманка</h4>
+      <p>Провокационный контент: образы «мстителей», сообщества, обещающие «простые ответы» и «правду о врагах».</p>
+    </div>
+    <div class="step-card">
+      <h4>02. Контакт</h4>
+      <p>«Дружелюбный незнакомец» в личных сообщениях или игровых чатах. Лесть: «ты не такой, как остальные».</p>
+    </div>
+    <div class="step-card">
+      <h4>03. Изоляция</h4>
+      <p>Вербовщик убеждает не доверять семье и друзьям: «тебя никто не понимает, кроме нас». Цель — оборвать реальные связи.</p>
+    </div>
+    <div class="step-card">
+      <h4>04. Тест</h4>
+      <p>Небольшие «задания»: репост, размещение символа, фотография объекта. Человек уже нарушает КоАП или УК и становится «связанным».</p>
+    </div>
+    <div class="step-card">
+      <h4>05. Преступление</h4>
+      <p>«Задание»: передача средств, поджог, нападение. Финал этого шага всегда один — долгий срок или гибель.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <h2>Куда обращаться</h2>
+  <p class="section-intro">Сообщение можно сделать анонимно. Добросовестный сигнал о подозрении не наказывается, даже если тревога не подтвердилась.</p>
+  
+  <div class="contacts-grid">
+    <div class="contact-card">
+      <h4>Единая служба спасения</h4>
+      <div class="contact-number">112</div>
+      <p>Угроза прямо сейчас: подозрительный предмет, нападение, эвакуация. Работает без SIM-карты.</p>
+    </div>
+    <div class="contact-card">
+      <h4>Полиция</h4>
+      <div class="contact-number">102</div>
+      <p>Свидетели подготовки преступления, радикальная агитация, подозрительные лица или «дропперские» предложения.</p>
+    </div>
+    <div class="contact-card">
+      <h4>Горячая линия ФСБ России</h4>
+      <div class="contact-number" style="font-size: 1.8em;">8 800 224-22-22</div>
+      <p>Информация о террористических угрозах. Круглосуточно, звонок бесплатный.</p>
+    </div>
+    <div class="contact-card">
+      <h4>Горячая линия НАК</h4>
+      <div class="contact-number" style="font-size: 1.8em;">8 495 626-31-46</div>
+      <p>Национальный антитеррористический комитет — приём сведений об угрозах безопасности.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER & SOURCES -->
+<section>
+  <div class="disclaimer">
+    <h3>⚠️ Справочная оговорка</h3>
+    <p>Этот сайт — <strong>учебный материал</strong>, а не юридическая консультация. Право меняется: перед использованием норм необходимо сверять их с официальным опубликованием на <a href="https://pravo.gov.ru/" target="_blank" style="color: var(--accent-3);">pravo.gov.ru</a>. Санкция статьи — это верхняя граница для указанного состава; реальный срок зависит от обстоятельств, возраста, роли и иных правил назначения наказания. Административный арест по КоАП — отдельная мера, её нельзя называть «сроком по УК РФ».</p>
+  </div>
+ </ol>
+  </div>
+</section>
+</body>
+</html>
